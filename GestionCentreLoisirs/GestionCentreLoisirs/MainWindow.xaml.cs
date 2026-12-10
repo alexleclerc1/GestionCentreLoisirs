@@ -12,6 +12,8 @@ using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
+using GestionCentreLoisirs.Data;
+using GestionCentreLoisirs.Models;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -26,6 +28,18 @@ namespace GestionCentreLoisirs
         public MainWindow()
         {
             InitializeComponent();
+            GestionBaseDonnees maBaseDeDonnees = GestionBaseDonnees.GetInstance();
+            bool connexionReussie = maBaseDeDonnees.TesterConnexion();
+            if (connexionReussie) 
+            {
+                System.Diagnostics.Debug.WriteLine("Connexion réussie");
+            }
+            else
+            {
+                System.Diagnostics.Debug.WriteLine("Connextion échouée");
+            }
+        
+
         }
     }
 }
