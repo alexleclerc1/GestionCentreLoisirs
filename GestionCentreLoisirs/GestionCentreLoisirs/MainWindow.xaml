@@ -13,27 +13,45 @@
         <MicaBackdrop />
     </Window.SystemBackdrop>
 
-    <Grid Padding="30" RowSpacing="20">
+
+    <Grid Padding="30" RowSpacing="15">
         <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <TextBlock
+        <StackPanel Grid.Row="1" Spacing="10" Width="350">
+            <TextBlock
             Text="Centre de loisirs"
             FontSize="32"
-            FontWeight="Bold"/>
+            FontWeight="Bold"
+            HorizontalAlignment="Center"/>
 
-        <TextBlock
-            Grid.Row="1"
-            Text="Activités disponibles"
-            FontSize="22"
-            FontWeight="SemiBold"/>
+            <TextBlock
+            Text="Connexion administrateur"
+            FontSize="20"
+            HorizontalAlignment="Center"/>
 
-        <ListView
-            x:Name="listeActivites"
-            Grid.Row="2">
-        </ListView>
+            <TextBlock Text="Nom d'utilisateur"/>
+            <TextBox x:Name="txtNomUtilisateur"
+                 PlaceholderText="Entrez votre nom d'utilisateur"/>
+
+            <TextBlock Text="Mot de passe"/>
+            <PasswordBox x:Name="txtMotDePasse"
+                     PlaceholderText="Entrez votre mot de passe"/>
+
+            <Button x:Name="btnConnexion"
+                Content="Se connecter"
+                HorizontalAlignment="Stretch"
+                Click="btnConnexion_Click"/>
+
+            <TextBlock x:Name="txtMessage"
+                   Foreground="Red"
+                   TextAlignment="Center"/>
+        </StackPanel>
     </Grid>
+
 </Window>

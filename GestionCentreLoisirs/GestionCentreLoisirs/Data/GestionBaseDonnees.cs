@@ -14,7 +14,7 @@ namespace GestionCentreLoisirs.Data
     internal class GestionBaseDonnees
     {
         string connectionString;
-        static GestionBaseDonnees instance = null;
+        static GestionBaseDonnees? instance = null;
         private GestionBaseDonnees()
         {
         connectionString = "server=cours.cegep3r.info;uid=1596085;password=1596085;database=a2026_420335-345ri_eq5";
@@ -35,7 +35,7 @@ namespace GestionCentreLoisirs.Data
                 con.Open();
                 return true;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return false;
             }

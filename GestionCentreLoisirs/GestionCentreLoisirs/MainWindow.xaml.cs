@@ -33,13 +33,28 @@ namespace GestionCentreLoisirs
             if (connexionReussie) 
             {
                 System.Diagnostics.Debug.WriteLine("Connexion réussie");
+                var activites = maBaseDeDonnees.ChargerActivites();
+               // listeActivites.ItemsSource = activites;
             }
             else
             {
                 System.Diagnostics.Debug.WriteLine("Connextion échouée");
             }
-        
-
         }
+
+
+
+        private void btnConnexion_Click(object sender, RoutedEventArgs e)
+        {
+            string nomUtilisateur = txtNomUtilisateur.Text;
+            string motDePasse = txtMotDePasse.Password;
+            if (string.IsNullOrWhiteSpace(nomUtilisateur) ||
+                string.IsNullOrWhiteSpace(motDePasse))
+            {
+                txtMessage.Text = "Veuillez remplir les deux champs.";
+            }
+        }
+
+    
     }
 }
